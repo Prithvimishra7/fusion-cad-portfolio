@@ -1,327 +1,103 @@
-# ⚙️ 4:1 Spur Gear Reduction Drive (775 DC Motor)
+# 4:1 Spur Gear Reduction Drive (775 Motor)
 
-A single-stage spur gearbox designed to convert the high-speed, low-torque output of a **775 DC motor** into a slower, higher-torque output shaft. The design demonstrates the same fundamental principle used in electric vehicle reduction gearboxes.
+A single-stage gearbox that turns a fast, low-torque **775 DC motor** into a slower, stronger output shaft, the same idea as the reduction gear in an electric vehicle. Designed in **Autodesk Fusion**, including the printable frame, involute gears, bearing mounts and an engineering check by hand calculation.
 
-Designed and assembled in **Autodesk Fusion**, featuring custom involute spur gears, a 3D-printable frame, bearing mounts, motion simulation, interference analysis, and hand-calculated engineering validation.
+![Gearbox renders](Gearbox_render.png)
 
----
+## How it works
 
-## 📸 Gearbox Render
-
-[View Gearbox Renders](Gearbox_render.png)
-
-## ⚙️ How It Works
-
-The gearbox uses a 12-tooth pinion driving a 48-tooth spur gear, producing a **4:1 gear reduction**.
-
-```text
-775 DC Motor
-     │
-     ▼
-12T Pinion
-     │
-     │  4 revolutions
-     ▼
-48T Spur Gear
-     │
-     │  1 revolution
-     ▼
-Output Shaft
-     │
-     ▼
-    Wheel
+```
+775 motor ──► pinion (12 teeth) ──► gear (48 teeth) ──► output shaft ──► wheel
+ fast, weak        turns 4 times    =    turns once        slower, ~4× torque
 ```
 
-- Speed is reduced by a factor of 4.
-- Ideal torque increases by a factor of 4.
-- The output shaft rotates in the opposite direction to the motor shaft.
+| Part | Details |
+| --- | --- |
+| Motor | 775 DC motor, Ø42 × 66 mm body, Ø5 shaft, 2 × M4 mounting holes 29 mm apart |
+| Pinion | 12 teeth, module 1.5, 20° pressure angle, pitch Ø18, 10 mm wide |
+| Gear | 48 teeth, module 1.5, 20° pressure angle, pitch Ø72, 8 mm wide |
+| Output shaft | Ø8 × 60 mm steel, sticks out 21 mm for a wheel |
+| Bearings | 2 × 608 (Ø22 × Ø8 × 7), one in each wall |
+| Frame | My own printable design: two 5 mm walls 15 mm apart on a base, bearing collars, M4 mounting holes |
 
-## 🔩 Component Specifications
+## Key design numbers
 
-| Component | Specifications |
-|---|---|
-| Motor | 775 DC motor, Ø42 × 66 mm body |
-| Motor shaft | Ø5 mm, 16 mm shaft length |
-| Motor mounting | 2 × M4 holes, 29 mm apart |
-| Pinion | 12 teeth, module 1.5, 20° pressure angle |
-| Pinion pitch diameter | 18 mm |
-| Pinion face width | 10 mm |
-| Main gear | 48 teeth, module 1.5, 20° pressure angle |
-| Main gear pitch diameter | 72 mm |
-| Main gear face width | 8 mm |
-| Output shaft | Ø8 × 60 mm steel shaft |
-| Bearings | 2 × 608 bearings (Ø22 × Ø8 × 7 mm) |
-| Frame | Custom 3D-printable frame with 5 mm walls |
-| Wall spacing | 15 mm |
+| Number | Reason |
+| --- | --- |
+| **4 : 1** ratio | 48 ÷ 12 teeth |
+| **45 mm** centre distance | (18 + 72) ÷ 2, the pitch radii of the two gears added together |
+| 5 mm walls | the motor shaft is 16 mm long: 5 mm through the wall leaves 11 mm for the 10 mm pinion |
+| 15 mm gap | room for the 10 mm pinion and the 8 mm gear with clearance |
+| Ø16 shaft hole behind each bearing | the bearing rests only on its outer ring, so the inner ring spins freely |
+| Shafts 50 mm above the base | the gear's radius is 37.5 mm, so it clears the base by 7.5 mm |
 
-## 📐 Key Design Parameters
+## Assembly and motion
 
-| Parameter | Value | Design Reason |
-|---|---:|---|
-| Gear ratio | 4:1 | 48 ÷ 12 teeth |
-| Centre distance | 45 mm | (18 + 72) ÷ 2 |
-| Frame wall thickness | 5 mm | Motor shaft and pinion clearance |
-| Wall gap | 15 mm | Gear and pinion face clearance |
-| Bearing pocket | Ø22 mm | 608 bearing outer diameter |
-| Shaft clearance hole | Ø16 mm | Allows the bearing inner ring and shaft to rotate freely |
-| Shaft height | 50 mm | Provides clearance between the gear and base |
+| Joint | Type |
+| --- | --- |
+| Motor → frame, bearings → frame, gear → output shaft | Rigid |
+| Pinion → motor shaft | Revolute |
+| Output shaft → bearings | Revolute |
+| Pinion ↔ output shaft | Motion link: 360° ↔ 90° (4 : 1), opposite directions |
 
-## 🛠️ Assembly and Motion Simulation
+The **motion study** drives the pinion 4 full turns (1440°), and the gear makes exactly 1 turn the other way.
 
-The assembly was created using Autodesk Fusion joints and motion links.
+## Engineering calculations
 
-| Connection | Joint Type |
-|---|---|
-| Motor → Frame | Rigid |
-| Bearings → Frame | Rigid |
-| Pinion → Motor shaft | Revolute |
-| Output shaft → Bearings | Revolute |
-| Main gear → Output shaft | Rigid |
-| Pinion ↔ Main gear | Motion Link |
-
-### Motion Study
-
-The motion study drives the pinion through four complete revolutions (1440°).
-
-The 48-tooth gear completes exactly one revolution (360°) in the opposite direction.
-
-**Result:** A verified 4:1 reduction relationship.
-
-## 🧮 Engineering Calculations
-
-The following calculations use typical 12 V 775 motor parameters. Actual motor specifications vary by manufacturer.
-
-### Motor Input Parameters
-
-| Parameter | Value |
-|---|---:|
-| Supply voltage | 12 V |
-| No-load speed | 12,000 RPM |
-| Nominal torque | 0.10 N·m |
-| Stall torque | 0.66 N·m |
-| Gearbox efficiency assumption | 95% |
-
-### 1. Output Speed
-
-Loaded motor speed assumed: 10,200 RPM.
-
-\[
-N_{out}=\frac{10200}{4}
-\]
-
-\[
-\boxed{N_{out}=2550\ RPM}
-\]
-
-### 2. Output Torque
-
-\[
-T_{out}=T_{in}\times GR\times\eta
-\]
-
-\[
-T_{out}=0.10\times4\times0.95
-\]
-
-\[
-\boxed{T_{out}=0.38\ N\cdot m}
-\]
-
-Theoretical stall output torque:
-
-\[
-0.66\times4\times0.95
-=\boxed{2.51\ N\cdot m}
-\]
-
-### 3. Pinion Tooth Force
-
-\[
-F=\frac{T}{r}
-\]
-
-\[
-F=\frac{0.10}{0.009}
-\]
-
-\[
-\boxed{F=11.1\ N}
-\]
-
-At stall:
-
-\[
-F=\frac{0.66}{0.009}
-=\boxed{73.3\ N}
-\]
-
-### 4. Gear Tooth Bending Stress
-
-Using the Lewis bending equation with:
-
-- Lewis form factor: Y = 0.245
-- Face width: b = 8 mm
-- Module: m = 1.5 mm
-
-| Condition | Calculated Stress |
-|---|---:|
-| Nominal loading | 3.8 MPa |
-| With 4.15 dynamic factor | 15.7 MPa |
-| Stall loading | 24.9 MPa |
-
-### 5. Pinion Safety Factor
-
-Assuming printed PLA strength of approximately 40 MPa:
-
-| Condition | Safety Factor |
-|---|---:|
-| Normal running | 2.5 |
-| Stall condition | 1.6 |
-
-### 6. Output Shaft Torsion
-
-For a solid circular shaft:
-
-\[
-\tau=\frac{16T}{\pi d^3}
-\]
-
-At stall:
-
-\[
-\tau=\frac{16(2.51)}{\pi(0.008)^3}
-\]
-
-\[
-\boxed{\tau\approx24.9\ MPa}
-\]
-
-Compared with an assumed steel shear strength of 250 MPa:
-
-\[
-SF\approx10
-\]
-
-### 7. Frame Strength Checks
+Inputs (typical 12 V 775 motor; exact values vary between manufacturers): about 12,000 rpm no-load, about 0.10 N·m nominal torque, and about 0.66 N·m stall torque at 12 V. Single spur stage efficiency assumed at 0.95.
 
 | Check | Result |
-|---|---:|
-| Motor screw load at stall | 22.8 N per screw |
-| Bearing stress in PLA | 1.1 MPa |
-| Frame wall bending stress | 0.29 MPa |
+| --- | --- |
+| Output speed (rated) | 10,200 rpm ÷ 4 = **2,550 rpm** |
+| Output torque | rated 0.10 × 4 × 0.95 = **0.38 N·m**, stall **2.5 N·m** |
+| Tooth force at the pinion | F = T ÷ r = 0.10 ÷ 0.009 = **11.1 N** (stall: 73.3 N) |
+| Tooth bending stress (Lewis, Y = 0.245 for 12 teeth, b = 8 mm, m = 1.5) | rated **3.8 MPa**, ×4.15 dynamic factor at 9.6 m/s = **15.7 MPa**; stall **24.9 MPa** |
+| Pinion safety factor (printed PLA ≈ 40 MPa) | running **2.5** ✅, stall **1.6** ⚠️ |
+| Output shaft torsion at stall | τ = 16T ÷ πd³ = **24.9 MPa** vs steel ≈ 250 MPa → SF ≈ 10 ✅ |
+| Frame: motor screw load at stall | 22.8 N per screw, 1.1 MPa bearing stress in PLA ✅ |
+| Frame: wall bending from motor weight | 0.29 MPa ✅ |
 
-## 📊 Engineering Analysis
+### What the numbers show
+- **The 4 : 1 reduction works as designed.**
+- **The pinion is the weak link.** It is safe in normal running but marginal if the motor stalls. Improvements: a metal pinion on the motor shaft, a wider face, or current limiting in the motor driver.
+- **Heat:** PLA softens around 55–60 °C and 775 motors run warm, so PETG or nylon would be a better material.
+- **The shaft and frame have large safety margins**, so the frame could be made lighter.
+- **With a 65 mm wheel the output would reach about 8.7 m/s (31 km/h)**, far too fast for a small robot. A robot drive would need a second stage (around 20 : 1 or more).
 
-The calculations highlight several important design considerations:
+## Problems solved
 
-- **Gear reduction:** The 4:1 reduction achieves the intended speed reduction and torque multiplication.
-- **Pinion strength:** The pinion is the critical component. It has a reasonable margin under nominal loading but a smaller margin under stall conditions.
-- **Material selection:** PLA can soften around 55–60°C. PETG or nylon may be more suitable for improved thermal performance.
-- **Shaft strength:** The steel output shaft has a considerably higher calculated safety margin than the printed pinion.
-- **Frame strength:** The calculated frame stresses are relatively low, suggesting potential for weight optimization.
+| Problem | How it was found | Fix |
+| --- | --- | --- |
+| Bearing not seated flush in its pocket | Measure between bearing face and collar face | Adjusted the joint offset until the faces were level |
+| Pinion 2.5 mm off-centre on the motor shaft (interference 119.6 mm³) | The overlap of two Ø5 circles offset by 2.5 mm over 10 mm is 119.6 mm³: an exact match | The joint had snapped to a point on the edge of the circle; re-snapped to the centre so the pinion spins in place |
+| Gear partly inside the frame wall (interference 13,183 mm³) | 13,183 ÷ gear face area (≈ 4,021 mm²) ≈ 3.3 mm | Moved the gear along the shaft by the calculated amount |
+| Gear teeth clashing with pinion teeth | Interference check | Rotated the gear by half a tooth (360° ÷ 48 ÷ 2 = 3.75°) |
+| Gears turning the same direction | Motion link animation | Toggled Reverse in the motion link |
 
-### Potential Improvements
+**Final assembly: no interference.**
 
-1. Use a metal pinion to improve durability.
-2. Increase gear face width where packaging allows.
-3. Use a PETG or nylon frame.
-4. Implement motor current limiting to reduce stall loading.
-5. Introduce a second reduction stage for lower-speed robotics applications.
-
-### Wheel Speed Estimation
-
-For a 65 mm diameter wheel:
-
-\[
-v=\frac{\pi DN}{60}
-\]
-
-Using 2550 RPM:
-
-\[
-v\approx8.67\ m/s
-\]
-
-\[
-\boxed{v\approx31.2\ km/h}
-\]
-
-This is considerably faster than desirable for many small robot applications.
-
-A second reduction stage targeting approximately 20:1 or greater would be worth exploring.
-
----
-
-## 🔍 Problems Encountered and Solutions
-
-| Problem | How It Was Identified | Solution |
-|---|---|---|
-| Bearing not seated flush | Measured bearing face against collar face | Adjusted joint offset |
-| Pinion misaligned by 2.5 mm | Interference analysis showed 119.6 mm³ overlap | Re-snapped joint to the centre of the motor shaft |
-| Main gear intersecting frame wall | Interference analysis showed 13,183 mm³ overlap | Adjusted gear position along the output shaft |
-| Gear teeth clashing | Interference analysis | Rotated gear by half a tooth pitch (3.75°) |
-| Gears rotating in the same direction | Motion link simulation | Enabled Reverse in the motion link |
-
-**Final assembly:** No interference detected in the completed assembly.
-
----
-
-## 📁 Project Files
+## Files
 
 | File | Description |
-|---|---|
-| [Gearbox_render.png](Gearbox_render.png) | Assembled gearbox, top view and gear train renders |
-| [Gearbox_motion.mp4](Gearbox_motion.mp4) | Motion study showing the 4:1 reduction |
-| [Gearbox_drawing.png](Gearbox_drawing.png) | Assembly engineering drawing with parts list |
-| [Gearbox_Assembly.f3z](Gearbox_Assembly.f3z) | Autodesk Fusion archive |
-| [Gearbox_Assembly.step](Gearbox_Assembly.step) | STEP model for other CAD software |
+| --- | --- |
+| [`Gearbox_render.png`](Gearbox_render.png) | Renders: assembled, top view and gear train |
+| [`Gearbox_motion.mp4`](Gearbox_motion.mp4) | Motion study: pinion 4 turns, gear 1 turn |
+| [`Gearbox_drawing.png`](Gearbox_drawing.png) | Assembly drawing with parts list (PM-GBX-001) |
+| [`Gearbox_Assembly.f3z`](Gearbox_Assembly.f3z) | Fusion archive (opens in Autodesk Fusion) |
+| [`Gearbox_Assembly.step`](Gearbox_Assembly.step) | STEP file (opens in any CAD software) |
 
----
+## Skills used
 
-## 🧠 Skills and Tools Used
+Autodesk Fusion · involute spur gears (SpurGear script) · gear ratio and centre distance design · bearing mounting · assembly joints and motion links · interference analysis · Lewis gear tooth strength · torsion and bending checks · rendering · engineering drawings
 
-**Software**
-- Autodesk Fusion
-- Fusion motion simulation
-- CAD rendering and engineering drawings
+## Next steps
 
-**Mechanical Design**
-- Involute spur gear design
-- Gear ratio calculations
-- Centre distance calculations
-- Bearing and shaft mounting
-- Mechanical assembly design
-- Joint and motion link configuration
+- Second gear stage for a robot-speed drive (≈ 20 : 1)
+- Metal or nylon pinion, and a PETG frame
+- Stress simulation (FEA) once a licence with Simulation is available
 
-**Engineering Analysis**
-- Lewis gear tooth bending calculations
-- Shaft torsion calculations
-- Structural stress estimation
-- Safety factor calculations
-- Interference detection and correction
+## About
 
----
+Project 4 of a 5-project CAD + robotics portfolio. Previous: [Robot Chassis](../03-robot-chassis/) · [Robot Gripper](../02-robot-gripper/) · [Battery Module](../01-battery-module-4s2p/).
 
-## 🚀 Future Improvements
-
-- Design a second gear reduction stage for approximately 20:1 total reduction.
-- Replace the printed pinion with a metal or nylon component.
-- Manufacture the frame using PETG.
-- Perform Finite Element Analysis (FEA).
-- Investigate thermal performance under continuous motor loading.
-
----
-
-## 👨‍💻 About This Project
-
-**Project 4 of a 5-project CAD and Robotics Portfolio.**
-
-Previous Projects:
-- Robot Chassis
-- Robot Gripper
-- Battery Module (4S2P)
-
-**Designed by:** Prithvi Mishra  
-**Date:** December 2026
-
-**Designed and developed using Autodesk Fusion.**
+**Author:** Prithvi Mishra · December 2026
