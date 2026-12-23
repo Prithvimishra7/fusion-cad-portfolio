@@ -2,7 +2,7 @@
 
 A single-stage gearbox that turns a fast, low-torque **775 DC motor** into a slower, stronger output shaft, the same idea as the reduction gear in an electric vehicle. Designed in **Autodesk Fusion**, including the printable frame, involute gears, bearing mounts and an engineering check by hand calculation.
 
-![Gearbox renders](Gearbox_renders.png)
+![Gearbox renders](Gearbox_render.png)
 
 ## How it works
 
@@ -80,11 +80,11 @@ Inputs (typical 12 V 775 motor; exact values vary between manufacturers): about 
 
 | File | Description |
 | --- | --- |
-| [`Gearbox_renders.png`](Gearbox_renders.png) | Renders: assembled, top view and gear train |
+| [`Gearbox_render.png`](Gearbox_render.png) | Renders: assembled, top view and gear train |
 | [`Gearbox_motion.mp4`](Gearbox_motion.mp4) | Motion study: pinion 4 turns, gear 1 turn |
 | [`Gearbox_drawing.png`](Gearbox_drawing.png) | Assembly drawing with parts list (PM-GBX-001) |
 | [`Gearbox_Assembly.f3z`](Gearbox_Assembly.f3z) | Fusion archive (opens in Autodesk Fusion) |
-| [`Gearbox_Assembly.stp`](Gearbox_Assembly.stp) | STEP file (opens in any CAD software) |
+| [`Gearbox_Assembly.step`](Gearbox_Assembly.step) | STEP file (opens in any CAD software) |
 
 ## Skills used
 
