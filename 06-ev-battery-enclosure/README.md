@@ -48,7 +48,7 @@ Change the cell count and the tray follows.
 - **Flat blank:** 415.1 × 244.1 mm, laser-cut from 2 mm Al 5052-H32
 - **8 bends, all 90°, R2:** bends 1–4 fold the walls (down), bends 5–8 fold the bolting rim (up)
 - **12 × Ø3.4 THRU** for M3, cut in the flat blank before bending
-- Files: [`drawings/Battery_Tray_flat_pattern_drawing.pdf`](drawings/Battery_Tray_flat_pattern_drawing.pdf) · DXF for laser cutting in [`manufacturing/`](manufacturing/)
+- Files: [`drawings/Battery_Tray_flat_pattern_drawing.pdf`](drawings/Battery_Tray_flat_pattern_drawing.pdf) · DXF for laser cutting: [`Battery_Tray.dxf`](Battery_Tray.dxf)
 
 ---
 
@@ -73,18 +73,19 @@ Change the cell count and the tray follows.
 3. **The unbolted short ends deflect the most.** Adding 1–2 screws per end would stiffen them.
 4. **Next check:** a mesh-refinement study (a finer mesh through the 2 mm thickness at the bends) to confirm the stress value.
 
-Full Fusion report: [`analysis/`](analysis/)
+Full Fusion simulation report: [`Battery_Tray_FEA_Report.html`](Battery_Tray_FEA_Report.html) (download it and open it in a browser)
 
 ---
 
 ## Files
 
-| Folder | Contents |
+| File / folder | Contents |
 |---|---|
-| `cad/` | Fusion archive (`.f3z`) and STEP of the assembly |
-| `manufacturing/` | `Battery_Tray_flat.dxf`: flat pattern for laser cutting, with bend lines |
+| `Battery_Tray.f3z` | Fusion archive of the design (includes the linked cell file) |
+| `Battery_Tray.step` | STEP model, opens in any CAD tool |
+| `Battery_Tray.dxf` | Flat pattern for laser cutting, with bend lines |
+| `Battery_Tray_FEA_Report.html` | Fusion static stress report |
 | `drawings/` | Flat pattern drawing with bend table (PDF) |
-| `analysis/` | Fusion static stress report (HTML) |
 | `images/` | Renders, drawing, FEA results |
 
 ---
